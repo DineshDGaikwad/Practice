@@ -1,0 +1,13 @@
+<div class="survey-viewer-container">
+  @if (loading) {
+    <div class="loading">Loading survey...</div>
+  }
+  
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+  
+  @if (surveyModel) {
+    <survey [model]="surveyModel"></survey>
+  }
+</div>

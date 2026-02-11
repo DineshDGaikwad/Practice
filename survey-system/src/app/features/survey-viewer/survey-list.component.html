@@ -1,0 +1,35 @@
+<div class="survey-list-container">
+  <header class="header">
+    <h1>Survey System</h1>
+    <div class="actions">
+      <button class="btn btn-secondary" (click)="viewDashboard()">Dashboard</button>
+      <button class="btn btn-primary" (click)="createSurvey()">Create Survey</button>
+    </div>
+  </header>
+
+  @if (loading) {
+    <div class="loading">Loading surveys...</div>
+  }
+
+  @if (!loading && surveys.length === 0) {
+    <div class="empty-state">
+      <p>No surveys available. Create your first survey!</p>
+    </div>
+  }
+
+  @if (!loading && surveys.length > 0) {
+    <div class="survey-grid">
+      @for (survey of surveys; track survey.id) {
+        <div class="survey-card">
+          <h3>{{ survey.title }}</h3>
+          <p class="description">{{ survey.description || 'No description' }}</p>
+          <div class="meta">
+            <span class="responses">{{ survey.responseCount }} responses</span>
+            <span class="date">{{ survey.createdAt | date:'short' }}</span>
+          </div>
+          <button class="btn btn-primary" (click)="takeSurvey(survey.id)">Take Survey</button>
+        </div>
+      }
+    </div>
+  }
+</div>
